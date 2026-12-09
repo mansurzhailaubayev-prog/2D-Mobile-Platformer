@@ -17,3 +17,8 @@ Project: 2D Mobile Platformer
 - 2026-11-25: Added random pitch variation (0.92–1.08) and multiple hit clips to prevent repetitive robotic sound effects.
 - 2026-11-25: Built a single DontDestroyOnLoad AudioManager with dual AudioSources for 1-second music crossfading without restarting tracks on scene reload.
 - 2026-11-25: Configured a Paused AudioMixer snapshot (-12 dB attenuation and 900 Hz Lowpass filter) triggered by PauseManager to soften music on pause.
+## Assignment 13 — Juice Pass
+2026-12-07  Agent generated a HitFlash script that instantiated a new Material on every hit. Replaced with MaterialPropertyBlock to avoid memory leaks and draw call spikes.
+2026-12-07  Default URP Bloom (Threshold 1.0, Intensity 1.2) washed out enemy projectiles. Tuned Threshold to 1.2 and Intensity to 0.6 for clear gameplay readability.
+2026-12-08  Hit stop coroutine left Time.timeScale at 0 if the player paused mid-hit. Added Time.timeScale = 1f cleanup inside OnDisable().
+2026-12-08  Added a J-key toggle (JUICE: ON/OFF) and on-screen FPS counter to record Before/After comparison and verify 60 FPS performance.
