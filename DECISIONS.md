@@ -22,3 +22,8 @@ Project: 2D Mobile Platformer
 2026-12-07  Default URP Bloom (Threshold 1.0, Intensity 1.2) washed out enemy projectiles. Tuned Threshold to 1.2 and Intensity to 0.6 for clear gameplay readability.
 2026-12-08  Hit stop coroutine left Time.timeScale at 0 if the player paused mid-hit. Added Time.timeScale = 1f cleanup inside OnDisable().
 2026-12-08  Added a J-key toggle (JUICE: ON/OFF) and on-screen FPS counter to record Before/After comparison and verify 60 FPS performance.
+## Assignment 14–15 — Release Sprint
+2026-12-08  Agent initially placed a real AdMob ID placeholder and granted the rewarded bonus on ad close. Replaced with Google's official test unit IDs and moved the +1 HP reward strictly inside the OnUserEarnedReward callback.
+2026-12-08  Enemy and boss projectiles instantiated new GameObjects and occasionally hit the shooter. Implemented ObjectPool recycling and Physics2D.IgnoreCollision, eliminating GC Alloc spikes in the Profiler.
+2026-12-09  Inactive UI panels (ConfirmResetPanel) did not update text when switching languages. Changed LocalizedText to refresh in OnEnable() and used NotoSans-Kazakh SDF to render all Kazakh Cyrillic glyphs (ә ғ қ ң ө ұ ү һ і).
+2026-12-09  Configured IL2CPP, ARM64, and generated keystore outside the repository, then published privacy.html via GitHub Pages.
