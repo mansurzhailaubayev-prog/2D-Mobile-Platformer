@@ -48,6 +48,12 @@ public class PauseManager : MonoBehaviour
         AudioManager.Instance?.SetPausedSnapshot(false);
     }
 
+    public void WatchRewardedAdForHP()
+    {
+        AudioManager.Instance?.PlayUIClick();
+        AdsManager.Instance?.ShowRewardedForExtraHP();
+    }
+
     public void RestartLevel()
     {
         Time.timeScale = 1f;

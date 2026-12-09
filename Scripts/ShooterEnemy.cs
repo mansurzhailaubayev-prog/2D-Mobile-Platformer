@@ -13,10 +13,12 @@ public class ShooterEnemy : Hazard
 
     private Transform player;
     private SpriteRenderer sr;
+    private Collider2D enemyCol;
 
     private void Start()
     {
         sr = GetComponent<SpriteRenderer>();
+        enemyCol = GetComponent<Collider2D>();
         GameObject p = GameObject.FindWithTag("Player");
         if (p != null) player = p.transform;
     }
@@ -39,7 +41,7 @@ public class ShooterEnemy : Hazard
 
         yield return new WaitForSeconds(stats.windUpTime);
 
-        if (bulletPrefab != null && firePoint != null && player != null)
+        if (firePoint != null && player != null)
         {
             Vector2 shootDirection = (player.position - firePoint.position).normalized;
 
@@ -48,11 +50,17 @@ public class ShooterEnemy : Hazard
             else if (shootDirection.x > 0)
                 transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
 
-            GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
-            ProjectileBullet bulletScript = bullet.GetComponent<ProjectileBullet>();
-            if (bulletScript != null)
+            GameObject bullet = ObjectPool.Instance != null
+                ? ObjectPool.Instance.GetBullet(firePoint.position, Quaternion.identity)
+                : (bulletPrefab != null ? Instantiate(bulletPrefab, firePoint.position, Quaternion.identity) : null);
+
+            if (bullet != null)
             {
-                bulletScript.Setup(shootDirection, stats);
+                ProjectileBullet bulletScript = bullet.GetComponent<ProjectileBullet>();
+                if (bulletScript != null)
+                {
+                    bulletScript.Setup(shootDirection, stats, enemyCol);
+                }
             }
         }
 

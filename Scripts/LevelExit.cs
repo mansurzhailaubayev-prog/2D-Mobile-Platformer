@@ -17,6 +17,7 @@ public class LevelExit : MonoBehaviour
             isTriggered = true;
 
             AudioManager.Instance?.PlayWin();
+            JuiceManager.Instance?.PlayWinFX(transform.position);
 
             if (SaveManager.Instance != null)
             {
@@ -24,7 +25,17 @@ public class LevelExit : MonoBehaviour
                 SaveManager.Instance.CompleteLevel(nextLevelToUnlock, currentCoins);
             }
 
-            SceneController.instance?.LoadNextLevel();
+            if (AdsManager.Instance != null)
+            {
+                AdsManager.Instance.TryShowInterstitialBetweenLevels(() =>
+                {
+                    SceneController.instance?.LoadNextLevel();
+                });
+            }
+            else
+            {
+                SceneController.instance?.LoadNextLevel();
+            }
         }
     }
 }
