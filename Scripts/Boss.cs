@@ -12,9 +12,11 @@ public class Boss : MonoBehaviour
     private int currentHealth;
     private float attackTimer = 0f;
     private Transform player;
+    private Collider2D bossCol;
 
     void Start()
     {
+        bossCol = GetComponent<Collider2D>();
         currentHealth = stats != null ? stats.maxHealth : 10;
 
         if (hpBar == null)
@@ -46,7 +48,7 @@ public class Boss : MonoBehaviour
 
     void Attack()
     {
-        if (bossBulletPrefab != null && firePoint != null)
+        if (firePoint != null)
         {
             Vector2 shootDirection = Vector2.left;
             if (player != null)
@@ -54,11 +56,17 @@ public class Boss : MonoBehaviour
                 shootDirection = (player.position - firePoint.position).normalized;
             }
 
-            GameObject bullet = Instantiate(bossBulletPrefab, firePoint.position, Quaternion.identity);
-            ProjectileBullet bulletScript = bullet.GetComponent<ProjectileBullet>();
-            if (bulletScript != null)
+            GameObject bullet = ObjectPool.Instance != null
+                ? ObjectPool.Instance.GetBullet(firePoint.position, Quaternion.identity)
+                : (bossBulletPrefab != null ? Instantiate(bossBulletPrefab, firePoint.position, Quaternion.identity) : null);
+
+            if (bullet != null)
             {
-                bulletScript.Setup(shootDirection, stats);
+                ProjectileBullet bulletScript = bullet.GetComponent<ProjectileBullet>();
+                if (bulletScript != null)
+                {
+                    bulletScript.Setup(shootDirection, stats, bossCol);
+                }
             }
         }
     }
@@ -68,9 +76,15 @@ public class Boss : MonoBehaviour
         currentHealth -= damage;
         UpdateHPBar();
 
+        JuiceManager.Instance?.PlayHitFX(transform.position);
+        GetComponent<HitFlashEffect>()?.Flash();
+
         if (currentHealth <= 0)
         {
             AudioManager.Instance?.PlayWin();
+            JuiceManager.Instance?.PlayDeathFX(transform.position);
+            JuiceManager.Instance?.PlayWinFX(transform.position);
+
             if (SaveManager.Instance != null)
             {
                 SaveManager.Instance.UnlockLevel(4);

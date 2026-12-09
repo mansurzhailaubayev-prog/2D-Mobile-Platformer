@@ -8,6 +8,7 @@ public class Coin : MonoBehaviour
         {
             ScoreManager.instance?.AddCoin();
             AudioManager.Instance?.PlayPickup();
+            JuiceManager.Instance?.PlayPickupFX(transform.position);
             Destroy(gameObject);
         }
     }

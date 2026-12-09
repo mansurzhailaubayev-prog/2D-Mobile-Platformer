@@ -69,6 +69,7 @@ public class Player2D : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
+            JuiceManager.Instance?.PlayLandingDustFX(transform.position - new Vector3(0, 0.5f, 0));
             if (anim != null) anim.SetBool("IsJumping", false);
         }
     }
